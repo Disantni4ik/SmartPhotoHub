@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Завантажити фото";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 p-4">
+                <h3 class="text-center mb-4 text-primary">Додати нове фото</h3>
+
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Оберіть зображення</label>
+                        <input type="file" name="formFile" class="form-control" accept="image/*" required />
+                    </div>
+
+                    <div class="text-muted small mb-4">
+                        * Після завантаження Azure AI автоматично проаналізує фото та додасть теги.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">Завантажити та обробити</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Назад до галереї</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
