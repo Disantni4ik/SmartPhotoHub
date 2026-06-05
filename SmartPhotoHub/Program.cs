@@ -1,11 +1,24 @@
 using Microsoft.EntityFrameworkCore;
 using SmartPhotoHub.Context;
+using Azure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var url = builder.Configuration["KeyVaultUri"];
+if (!string.IsNullOrEmpty(url))
+{
+    try
+    {
+        builder.Configuration.AddAzureKeyVault(new Uri(url), new DefaultAzureCredential());
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Key Vault connection failed: {ex.Message}");
+    }
+}
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseSqlServer(Environment.GetEnvironmentVariable("DefaultConnection"));
+    options.UseSqlServer(builder.Configuration["DefaultConnection"]);
 });
 
 builder.Services.AddControllersWithViews();

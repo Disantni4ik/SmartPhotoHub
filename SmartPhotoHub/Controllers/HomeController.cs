@@ -13,9 +13,10 @@ namespace SmartPhotoHub.Controllers
         private readonly AppDbContext _context;
         private readonly IConfiguration _configuration;
         private readonly IWebHostEnvironment _environment;
-        public HomeController(AppDbContext context, IWebHostEnvironment environment)
+        public HomeController(AppDbContext context, IConfiguration configuration, IWebHostEnvironment environment)
         {
             _context = context;
+            _configuration = configuration;
             _environment = environment;
         }
         public IActionResult Index(string searchString)
@@ -61,8 +62,8 @@ namespace SmartPhotoHub.Controllers
                 await formFile.CopyToAsync(stream);
             }
 
-            string endpoint = Environment.GetEnvironmentVariable("VisionAPIndpoint");
-            string apiKey = Environment.GetEnvironmentVariable("VisionAPIKey");
+            string endpoint = _configuration["VisionAPIEndpoint"];
+            string apiKey = _configuration["VisionAPIKey"];
 
             using var imageStream = formFile.OpenReadStream();
             var imageBytes = BinaryData.FromStream(imageStream);
